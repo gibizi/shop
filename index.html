@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="일상에 기분 좋은 바람을 더하는 바람상점">
+    <title>바람상점</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="바람상점 홈">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>바람상점</span>
+      </a>
+      <nav aria-label="주요 메뉴">
+        <a href="#products">상품</a>
+        <a href="#about">상점 이야기</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="about">
+        <div class="hero-copy">
+          <p class="eyebrow">A LITTLE BREEZE FOR YOUR DAY</p>
+          <h1>바람상점</h1>
+          <p class="hero-description">매일의 순간에 기분 좋은 바람을 더해 줄<br>작은 물건들을 소개합니다.</p>
+          <a class="shop-link" href="#products">상품 둘러보기 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="sun"></span>
+          <span class="art-caption">오늘의 작은<br>기분 전환</span>
+          <span class="art-leaf leaf-one"></span>
+          <span class="art-leaf leaf-two"></span>
+          <span class="art-leaf leaf-three"></span>
+        </div>
+      </section>
+
+      <section class="products-section" id="products">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CURATED FOR YOU</p>
+            <h2>바람이 고른 상품</h2>
+          </div>
+          <p class="section-note">소소하지만 오래 곁에 둘 아이템</p>
+        </div>
+        <div class="product-grid" id="product-list" aria-live="polite">
+          <p class="loading-message">상품을 불러오는 중입니다...</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#">바람상점</a>
+      <p>당신의 하루에 가벼운 바람이 머물기를.</p>
+    </footer>
+  </body>
+</html>
