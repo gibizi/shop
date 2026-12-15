@@ -216,10 +216,19 @@ a {
   font-size: 12px;
 }
 
-.product-grid {
+.products {
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
+  list-style: none;
+}
+
+@media (min-width: 800px) {
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .product-card {
@@ -227,7 +236,8 @@ a {
 }
 
 .product-art {
-  height: 220px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -240,11 +250,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: transform 180ms ease;
-}
-
-.product-card:hover .product-art img {
-  transform: scale(1.03);
+  object-position: center;
 }
 
 .product-info {
@@ -267,13 +273,126 @@ a {
   font-weight: 700;
 }
 
-.loading-message,
-.error-message {
-  grid-column: 1 / -1;
+#message {
   margin: 0;
   padding: 32px 0;
   color: var(--muted);
   font-size: 14px;
+}
+
+#message:empty {
+  padding: 0;
+}
+
+.product-button {
+  margin: 12px 2px 0;
+  padding: 8px 12px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
+}
+
+.cart-section {
+  width: min(1120px, calc(100% - 64px));
+  margin: 0 auto 94px;
+}
+
+.cart-section h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  letter-spacing: -0.07em;
+}
+
+#cart-message {
+  margin: 0;
+  padding: 16px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#cart-message:empty {
+  padding: 0;
+}
+
+.cart-items {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-item-details {
+  min-width: 0;
+}
+
+.cart-item-name,
+.cart-item-price {
+  margin: 0;
+}
+
+.cart-item-name {
+  font-weight: 600;
+}
+
+.cart-item-price {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.cart-quantity-control {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-quantity {
+  box-sizing: border-box;
+  width: 80px;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.cart-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.cart-summary p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 12px;
+  background: #fff;
+}
+
+.cart-summary .cart-total {
+  font-weight: 700;
 }
 
 .site-footer {
@@ -298,7 +417,8 @@ a {
 @media (max-width: 700px) {
   .site-header,
   .hero,
-  .products-section {
+  .products-section,
+  .cart-section {
     width: calc(100% - 36px);
   }
 
@@ -307,7 +427,7 @@ a {
   }
 
   .site-header nav {
-    gap: 18px;
+    gap: 12px;
     font-size: 12px;
   }
 
@@ -320,7 +440,6 @@ a {
     width: 180px;
     height: 180px;
     flex-basis: 180px;
-    margin-right: -70px;
     opacity: 0.75;
   }
 
@@ -358,44 +477,44 @@ a {
     margin: 62px auto 70px;
   }
 
-  .product-grid {
+  .products {
     gap: 12px;
-  }
-
-  .product-art {
-    height: 160px;
   }
 
   .section-note {
     display: none;
   }
+
+  .cart-section {
+    margin-bottom: 70px;
+  }
+
+  .cart-summary {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 480px) {
   .hero {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
     padding: 38px 23px;
   }
 
   .hero-art {
-    position: absolute;
-    right: 17px;
+    position: relative;
+    right: auto;
+    align-self: center;
     width: 150px;
     height: 150px;
-    flex-basis: 150px;
-    opacity: 0.42;
+    flex: 0 0 150px;
+    margin: 0;
+    opacity: 0.75;
   }
 
-  .hero {
-    position: relative;
-  }
-
-  .product-grid {
-    grid-template-columns: 1fr;
+  .products {
     gap: 22px;
-  }
-
-  .product-art {
-    height: 210px;
   }
 
   .site-footer {
