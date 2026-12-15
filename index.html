@@ -53,14 +53,15 @@
       </section>
 
       <section class="cart-section" id="cart" aria-labelledby="cart-title">
-        <h2 id="cart-title">장바구니</h2>
+        <div class="cart-heading">
+          <h2 id="cart-title">장바구니</h2>
+          <button id="clear-cart" class="cart-clear-button" type="button">장바구니 전체 비우기</button>
+        </div>
         <p id="cart-message" role="status"></p>
         <ul id="cart-items" class="cart-items"></ul>
-        <div class="cart-summary">
-          <p>상품 금액 <span id="cart-subtotal">0원</span></p>
-          <p>배송비 <span id="cart-shipping">0원</span></p>
-          <p class="cart-total">합계 <span id="cart-total">0원</span></p>
-        </div>
+        <p id="summary" class="cart-summary" aria-live="polite">
+          소계 0원 · 배송비 0원 · 합계 0원
+        </p>
       </section>
     </main>
 

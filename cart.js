@@ -105,3 +105,73 @@ export function calculateCartTotals(cartItems) {
     total: subtotal + shipping,
   };
 }
+
+export const FREE_SHIPPING_MIN = 30000;
+export const SHIPPING_FEE = 3000;
+
+export function isValidQuantity(quantity) {
+  return Number.isInteger(quantity) && quantity >= 1 && quantity <= 99;
+}
+
+export function toLines(cart, products) {
+  if (!Array.isArray(cart) || !Array.isArray(products)) {
+    throw new TypeError("장바구니와 상품 데이터는 배열이어야 합니다.");
+  }
+
+  return cart.map((item) => {
+    const productId = item.productId ?? item.id;
+    const product = products.find((candidate) => candidate.id === productId);
+    if (!product) {
+      throw new Error(`상품을 찾을 수 없습니다: ${productId}`);
+    }
+
+    return {
+      productId,
+      name: product.name,
+      price: product.price,
+      qty: item.qty ?? item.quantity,
+    };
+  });
+}
+
+export function total(lines) {
+  return lines.reduce((subtotal, line) => {
+    if (!isValidQuantity(line.qty)) {
+      throw new RangeError("수량은 1개 이상 99개 이하의 정수여야 합니다.");
+    }
+    return subtotal + line.price * line.qty;
+  }, 0);
+}
+
+export function shippingFee(subtotal) {
+  if (subtotal === 0 || subtotal >= FREE_SHIPPING_MIN) {
+    return 0;
+  }
+  return SHIPPING_FEE;
+}
+
+export function summarize(cart, products) {
+  const subtotal = total(toLines(cart, products));
+  const discount = 0;
+  const shipping = shippingFee(subtotal);
+
+  return {
+    subtotal,
+    discount,
+    shipping,
+    payable: subtotal - discount + shipping,
+  };
+}
+
+export function removeItem(cartItems, productId) {
+  assertCartItems(cartItems);
+  if (!cartItems.some((item) => item.id === productId)) {
+    throw new Error("장바구니에서 상품을 찾을 수 없습니다.");
+  }
+  return cartItems.filter((item) => item.id !== productId);
+}
+
+export function clearCart(cartItems) {
+  assertCartItems(cartItems);
+  return [];
+}
