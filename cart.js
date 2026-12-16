@@ -1,5 +1,3 @@
-const CART_STORAGE_KEY = "baram-shop-cart";
-
 function isCartItem(item) {
   return (
     item !== null &&
@@ -19,34 +17,6 @@ function assertCartItems(cartItems) {
   if (!Array.isArray(cartItems) || !cartItems.every(isCartItem)) {
     throw new TypeError("장바구니 데이터 형식이 올바르지 않습니다.");
   }
-}
-
-function assertStorage(storage) {
-  if (
-    !storage ||
-    typeof storage.getItem !== "function" ||
-    typeof storage.setItem !== "function"
-  ) {
-    throw new Error("장바구니 저장 기능을 사용할 수 없습니다.");
-  }
-}
-
-export function loadCart(storage = globalThis.localStorage) {
-  assertStorage(storage);
-  const savedCart = storage.getItem(CART_STORAGE_KEY);
-  if (savedCart === null) {
-    return [];
-  }
-
-  const cartItems = JSON.parse(savedCart);
-  assertCartItems(cartItems);
-  return cartItems;
-}
-
-export function saveCart(cartItems, storage = globalThis.localStorage) {
-  assertStorage(storage);
-  assertCartItems(cartItems);
-  storage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
 }
 
 export function addToCart(cartItems, product) {

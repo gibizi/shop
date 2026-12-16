@@ -4,9 +4,7 @@ import {
   addToCart,
   calculateCartTotals,
   clearCart,
-  loadCart,
   removeItem,
-  saveCart,
   shippingFee,
   summarize,
   total,
@@ -15,18 +13,6 @@ import {
 
 const mug = { id: "P01", name: "머그컵", price: 12000 };
 const ecoBag = { id: "P02", name: "에코백", price: 18000 };
-
-function createStorage() {
-  const values = new Map();
-  return {
-    getItem(key) {
-      return values.has(key) ? values.get(key) : null;
-    },
-    setItem(key, value) {
-      values.set(key, value);
-    },
-  };
-}
 
 test("상품을 두 번 담으면 수량이 2가 됨", () => {
   const firstCart = addToCart([], mug);
@@ -58,14 +44,6 @@ test("배송비와 합계를 규칙에 맞게 계산", () => {
     shipping: 0,
     total: 30000,
   });
-});
-
-test("저장한 장바구니는 다시 불러올 수 있음", () => {
-  const storage = createStorage();
-  const cartItems = addToCart([], mug);
-
-  saveCart(cartItems, storage);
-  assert.deepEqual(loadCart(storage), cartItems);
 });
 
 test("개별 상품 삭제는 해당 상품만 제거하고 원본은 유지함", () => {
