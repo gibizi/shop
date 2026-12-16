@@ -10,6 +10,7 @@ import { loadCart, saveCart } from "./storage.js";
 
 const productList = document.querySelector("#products");
 const message = document.querySelector("#message");
+const count = document.querySelector("#count");
 const searchInput = document.querySelector("#search");
 const resetButton = document.querySelector("#reset");
 const cartList = document.querySelector("#cart-items");
@@ -121,6 +122,7 @@ function showCartMessage(text) {
 
 function renderProducts(products) {
   productList.replaceChildren(...products.map(createProductCard));
+  count.textContent = `상품 ${products.length}개`;
 }
 
 async function renderCart(focusProductId, focusRemoveButton = false) {
@@ -262,7 +264,7 @@ async function emptyCart() {
 
 function showSearchResults(products) {
   if (products.length === 0) {
-    productList.replaceChildren();
+    renderProducts(products);
     showMessage("검색 결과가 없습니다. 검색 초기화를 눌러 전체 상품을 보세요.");
     return;
   }
@@ -292,14 +294,14 @@ async function loadProducts() {
   try {
     const response = await fetch("./products.json");
     if (!response.ok) {
-      productList.replaceChildren();
+      renderProducts([]);
       showMessage(`상품 데이터를 불러오지 못했습니다. (HTTP ${response.status})`);
       return null;
     }
 
     const products = await response.json();
     if (!Array.isArray(products)) {
-      productList.replaceChildren();
+      renderProducts([]);
       showMessage("상품 데이터 형식이 올바르지 않습니다.");
       return null;
     }
@@ -308,7 +310,7 @@ async function loadProducts() {
       (product) => product && Number.isInteger(product.price) && product.price >= 0,
     );
     if (originalProducts.length === 0) {
-      productList.replaceChildren();
+      renderProducts(originalProducts);
       showMessage("등록된 상품이 없습니다.");
       return originalProducts;
     }
@@ -318,7 +320,7 @@ async function loadProducts() {
     return originalProducts;
   } catch (error) {
     console.error("상품을 불러오지 못했습니다.", error);
-    productList.replaceChildren();
+    renderProducts([]);
     showMessage("상품 데이터를 불러오지 못했습니다.");
     return null;
   }
