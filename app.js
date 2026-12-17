@@ -4,7 +4,6 @@ import {
   clearCart,
   removeItem,
   summarize,
-  updateCartQuantity,
 } from "./cart.js";
 import { loadCart, saveCart } from "./storage.js";
 
@@ -191,14 +190,11 @@ function addProductToCart(product) {
 function changeCartQuantity(quantityInput) {
   const productId = quantityInput.dataset.productId;
   const currentItem = cartItems.find((item) => item.id === productId);
-  let updatedCart;
-  try {
-    updatedCart = updateCartQuantity(cartItems, productId, quantityInput.valueAsNumber);
-  } catch (error) {
-    quantityInput.value = String(currentItem.quantity);
-    showCartMessage(error.message);
-    return;
-  }
+  const updatedCart = cartItems.map((item) =>
+    item.id === productId
+      ? { ...item, quantity: parseInt(quantityInput.value, 10) }
+      : item,
+  );
 
   try {
     saveCart(localStorage, updatedCart);
